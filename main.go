@@ -20,20 +20,20 @@ var interFont []byte
 var interBoldFont []byte
 
 type Invoice struct {
-	Id    string `json:"id" yaml:"id"`
+	Id    string `json:"id"    yaml:"id"`
 	Title string `json:"title" yaml:"title"`
 
 	Logo string `json:"logo" yaml:"logo"`
 	From string `json:"from" yaml:"from"`
-	To   string `json:"to" yaml:"to"`
+	To   string `json:"to"   yaml:"to"`
 	Date string `json:"date" yaml:"date"`
-	Due  string `json:"due" yaml:"due"`
+	Due  string `json:"due"  yaml:"due"`
 
-	Items      []string  `json:"items" yaml:"items"`
+	Items      []string  `json:"items"      yaml:"items"`
 	Quantities []int     `json:"quantities" yaml:"quantities"`
-	Rates      []float64 `json:"rates" yaml:"rates"`
+	Rates      []float64 `json:"rates"      yaml:"rates"`
 
-	Tax      float64 `json:"tax" yaml:"tax"`
+	Tax      float64 `json:"tax"      yaml:"tax"`
 	Discount float64 `json:"discount" yaml:"discount"`
 	Currency string  `json:"currency" yaml:"currency"`
 
@@ -65,7 +65,29 @@ var (
 )
 
 func init() {
+	viper.SetEnvPrefix("INVOICE")
+	viper.SetEnvKeyReplacer(strings.NewReplacer("-", "_", ".", "_"))
 	viper.AutomaticEnv()
+	tax := viper.GetFloat64("tax")
+	if tax != 0 {
+		defaultInvoice.Tax = tax
+	}
+	rate := viper.GetFloat64("rate")
+	if rate != 0 {
+		defaultInvoice.Rates = []float64{rate}
+	}
+	logo := viper.GetString("logo")
+	if logo != "" {
+		defaultInvoice.Logo = logo
+	}
+	from := viper.GetString("from")
+	if from != "" {
+		defaultInvoice.From = from
+	}
+	to := viper.GetString("to")
+	if to != "" {
+		defaultInvoice.To = to
+	}
 
 	generateCmd.Flags().StringVar(&importPath, "import", "", "Imported file (.json/.yaml)")
 	generateCmd.Flags().StringVar(&file.Id, "id", time.Now().Format("20060102"), "ID")
