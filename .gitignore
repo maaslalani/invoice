@@ -1,19 +1,6 @@
-# original
 *.pdf
+*.json
 *.yaml
 *.yml
 *.sh
 !.github/workflows/*.yml
-
-# output dir for invoices
-output
-
-# invoice binary
-invoice
-
-# other
-.DS_Store
-
-# other
-_input.json
-template/decaf.png
