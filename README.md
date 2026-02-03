@@ -1,5 +1,3 @@
-<img width="1200" alt="Invoice" src="https://github.com/maaslalani/nap/assets/42545625/16dae9d9-390c-49b6-aedd-3f882b17f57b">
-
 # Invoice
 
 Generate invoices from the command line. 💵 
@@ -20,11 +18,9 @@ invoice generate --from "Dream, Inc." --to "Imagine, Inc." \
     --note "Thanks for your business!"
 ```
 
-<img src="https://vhs.charm.sh/vhs-66CMd4UQuXkuxX9djHUnGX.gif" width="600" />
-
 The generated PDF is saved in the `output/` directory. The filename is based on the invoice ID plus the language code (e.g. `20260202-001-en.pdf`), normalized to a safe lowercase filename.
 
-<img width="574" alt="Example invoice" src="https://github.com/maaslalani/nap/assets/42545625/13153de2-dfa1-41e6-a18e-4d3a5cea5b74">
+![Invoice example](inv-example.png)
 
 ### Configuration File
 
@@ -74,8 +70,8 @@ Or, save repeated information with JSON / YAML:
 }
 ```
 
-Note * If you add title to your json, it will take precedence over the default invoice title and its translations.
-Note ** If not provided, it will be set to 7 days by default.
+- Note * If you add title to your json, it will take precedence over the default invoice title and its translations.
+- Note ** If not provided, it will be set to 7 days by default.
 
 ### Localization
 
